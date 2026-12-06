@@ -1,0 +1,1 @@
+{"rewrites": [{"source": "/api/gerarpix", "destination": "/api/gerarpix"}, {"source": "/api/check-status", "destination": "/api/check-status"}]}

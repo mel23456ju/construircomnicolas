@@ -1,0 +1,85 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contribuição</title>
+<link rel="icon" href="https://pub-a8ead989ee584f06b73e3f2924c8d90a.r2.dev/checkout-v3/pixapi/22/pixapi_6ad34b931d3605.23008495.png"><style>
+  *{box-sizing:border-box;}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F5F6FA;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;}
+  .box{text-align:center;padding:24px;}
+  .box img{max-height:48px;max-width:180px;margin-bottom:20px;object-fit:contain;}
+  .spin{width:38px;height:38px;border:4px solid #E2E4EA;border-top-color:#0136C4;border-radius:50%;animation:cv3spin .7s linear infinite;margin:0 auto 16px;}
+  @keyframes cv3spin{to{transform:rotate(360deg);}}
+  p{color:#555;font-size:15px;margin:0;}
+</style>
+</head>
+<body>
+  <div class="box">
+    <img src="https://pub-a8ead989ee584f06b73e3f2924c8d90a.r2.dev/checkout-v3/pixapi/22/pixapi_6ad34b92616326.75643027.png" alt="">    <div class="spin"></div>
+    <p id="cv3PixLoadingMsg">Gerando seu PIX…</p>
+    <button id="cv3PixRetry" type="button" style="display:none;margin:16px auto 0;padding:12px 20px;border:0;border-radius:10px;background:#0136C4;color:#fff;font-size:15px;cursor:pointer">Tentar novamente</button>
+  </div>
+  <script>
+    (function () {
+      var msg = document.getElementById('cv3PixLoadingMsg');
+      var retry = document.getElementById('cv3PixRetry');
+      var spin = document.querySelector('.spin');
+      var body = 'amount=' + encodeURIComponent('50') + "&_qs=amount%3D50";
+      var tries = 0, MAX = 3;
+
+      function fail(text) {
+        spin.style.display = 'none';
+        msg.textContent = text;
+        retry.style.display = 'block';
+      }
+      // Rede de celular cai no meio: tenta de novo sozinho. É seguro, o /pay reaproveita o Pix já gerado.
+      function again(text) {
+        if (tries < MAX) { setTimeout(send, 1500 * tries); return; }
+        fail(text);
+      }
+      function send() {
+        tries++;
+        var ctrl = window.AbortController ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 30000) : 0;
+        fetch('/Cx7Fe7gq/pay', {
+          method: 'POST',
+          credentials: 'same-origin',
+          signal: ctrl ? ctrl.signal : undefined,
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'X-Requested-With': 'XMLHttpRequest',
+            'Accept': 'application/json'
+          },
+          body: body
+        }).then(function (r) {
+          clearTimeout(timer);
+          return r.json().then(function (d) { return { status: r.status, d: d }; });
+        }).then(function (res) {
+          var d = res.d;
+          if (d && d.success && d.redirect_url) {
+            window.location.href = d.redirect_url;
+          } else if (res.status >= 500) {
+            again((d && d.message) ? d.message : 'Não foi possível gerar o PIX. Tente novamente.');
+          } else {
+            fail((d && d.message) ? d.message : 'Não foi possível gerar o PIX. Tente novamente.');
+          }
+        }).catch(function () {
+          clearTimeout(timer);
+          again('Erro de conexão. Verifique sua internet e tente novamente.');
+        });
+      }
+      retry.addEventListener('click', function () {
+        tries = 0;
+        retry.style.display = 'none';
+        spin.style.display = '';
+        msg.textContent = 'Gerando seu PIX…';
+        send();
+      });
+      send();
+    })();
+  </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"abd71e1f052246618f340f5fd36bbd44","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
+

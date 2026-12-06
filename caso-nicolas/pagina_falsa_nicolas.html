@@ -1,0 +1,260 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2f6f75">
+  <meta name="description" content="Conheça a história do Nicolas e saiba como contribuir com sua campanha de doação.">
+  <title>Ajude o Nicolas | Cirurgia urgente</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; padding: 26px 14px 44px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; background: #fff; color: #292929; }
+    button, input { font: inherit; -webkit-tap-highlight-color: transparent; }
+    .hl-wrap { --teal: #2b6f73; --teal-dark: #1f5659; max-width: 480px; width: 100%; margin: 0 auto; line-height: 1.55; }
+    .hl-topbar { min-height: 10px; }
+    .hl-intro { padding: 14px 16px 20px; }
+    .hl-page { background: #fff; padding: 14px 16px 32px; border-radius: 8px; }
+    .hl-wrap h1 { font-size: 25px; line-height: 1.25; font-weight: 800; text-align: center; margin: 0 0 12px; }
+    .hl-wrap h2 { font-size: 20px; font-weight: 800; line-height: 1.3; margin: 28px 0 12px; }
+    .hl-page section:first-child h2 { margin-top: 10px; }
+    .hl-wrap figure { margin: 0; }
+    .hl-photo { display: block; width: 92%; height: auto; aspect-ratio: 4 / 5; margin: 0 auto 14px; border-radius: 4px; background: #e2e4e4; object-fit: cover; }
+    .hl-hero .hl-photo { width: 100%; aspect-ratio: 1 / 1; }
+    .hl-hero figcaption { font-size: 14px; color: #6b6b6b; text-align: center; margin-top: 6px; }
+    .hl-wrap p { font-size: 17px; line-height: 1.65; margin: 0 0 12px; }
+    .hl-highlight { color: #2b6f73; font-weight: 700; }
+    .hl-wrap blockquote { border-left: 3px solid #2b6f73; background: #f2f6f6; padding: 10px 12px; margin: 6px 0 14px; font-size: 16px; font-style: italic; color: #5c6566; }
+    .hl-wrap blockquote cite { display: block; margin-top: 4px; font-size: 14px; font-style: normal; color: #6b6b6b; }
+    .hl-btn { display: block; margin: 16px 0 6px; padding: 14px; background: #2b6f73; color: #fff; text-align: center; text-decoration: none; font-weight: 800; font-size: 14px; letter-spacing: .3px; border-radius: 4px; }
+    .hl-btn:hover { background: #1f5659; }
+    .doacao { width: 100%; max-width: 800px; margin: 8px auto 0; background: #fff; border-radius: 16px; box-shadow: 0 2px 12px rgba(0,0,0,.12); padding: 28px 30px 30px; scroll-margin-top: 16px; }
+    .doacao h2 { text-align: center; font-size: 1.4rem; font-weight: 700; color: #1a1a1a; margin: 0 0 14px; }
+    .doacao .sub { text-align: center; color: #555; font-size: 1.05rem; margin: 0 0 22px; }
+    .valores { display: grid; grid-template-columns: 1fr 1fr; gap: 19px 16px; }
+    .valor { position: relative; background: #16803d; color: #fff; border: 2px solid transparent; border-radius: 8px; min-height: 74px; padding: 12px 8px; font-size: 1.15rem; font-weight: 700; cursor: pointer; transition: background .15s; }
+    .valor:hover { background: #116b32; }
+    .valor:focus-visible, .hl-btn:focus-visible, .helena-cta-button:focus-visible { outline: 3px solid #d88b3a; outline-offset: 3px; }
+    .valor.ativo { background: #095b2b; border-color: #f3bd4c; box-shadow:0 0 0 2px #f3bd4c55; }
+    .badge { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: #d88b3a; color: #fff; font-size: .7rem; font-weight: 700; padding: 5px 12px; border-radius: 14px; white-space: nowrap; }
+    .apoio-contador {color:#147d3d} .apoio-sub{font-size:14px;color:#59675f;margin:-12px 0 18px;}
+    .doacao .sub strong{color:#12783b} .mini-prova{margin:14px 0 4px;padding:12px;border-radius:10px;background:#effaf2;color:#17572d;font-size:14px;text-align:center;}
+    .erro { color: #c0392b; font-size: .95rem; font-weight: 600; text-align: center; margin: 10px 0 0; }
+    .erro:empty { display: none; }
+    .hlm-card { background: #fff; border-radius: 14px; box-shadow: 0 2px 10px rgba(0,0,0,.08); padding: 28px 30px 26px; max-width: 800px; margin: 16px auto; line-height: 1.5; }
+    .hlm-title { font-size: 21px; font-weight: 800; margin: 0 0 22px; color: #1a1a1a; }
+    .hlm-item { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 20px; }
+    .hlm-item:last-child { margin-bottom: 0; }
+    .hlm-avatar { flex: 0 0 50px; width: 50px; height: 50px; border-radius: 50%; object-fit: cover; background: #e2e4e4; }
+    .hlm-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin: 2px 0 4px; }
+    .hlm-name { font-size: 17px; font-weight: 700; color: #1a1a1a; }
+    .hlm-date { font-size: 14px; color: #8a8a8a; }
+    .hlm-text { font-size: 17px; color: #2a2a2a; margin: 0 0 6px; }
+    .hlm-likes { display: inline-flex; align-items: center; gap: 5px; font-size: 14px; color: #8a8a8a; }
+    .hlm-likes svg { width: 16px; height: 16px; fill: #e53945; }
+    .helena-cta-card { max-width: 800px; margin: 16px auto 0; background: #fff; border-radius: 14px; padding: 32px 30px 30px; box-shadow: 0 4px 16px rgba(0,0,0,.1); }
+    .helena-cta-text { margin: 0 0 16px; font-size: 18px; line-height: 1.5; }
+    .helena-cta-highlight { margin: 0 0 30px; font-size: 21px; font-weight: 700; line-height: 1.55; color: #2e6f78; }
+    .helena-cta-button { display: block; width: 100%; padding: 22px 20px; background: #2e6f78; color: #fff; text-align: center; text-decoration: none; font-size: 18px; font-weight: 700; letter-spacing: .3px; border-radius: 10px; box-shadow: 0 4px 10px rgba(46,111,120,.3); transition: background .2s; }
+    .helena-cta-button:hover { background: #255c64; }
+    .indo { position: fixed; inset: 0; background: #f5f6fa; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 100; }
+    .indo[hidden] { display: none; }
+    .indo p { color: #555; font-size: 15px; }
+    .spinner { width: 38px; height: 38px; border: 4px solid #e2e4ea; border-top-color: #0136c4; border-radius: 50%; animation: girar .7s linear infinite; margin-bottom: 16px; }
+    @keyframes girar { to { transform: rotate(360deg); } }
+    .custom-label {display:block; font-weight:750; margin:22px 0 8px; color:#263b3d;}
+    .custom-row {display:flex; align-items:center; gap:10px; border:2px solid #b8cccd; border-radius:10px; padding:0 14px; min-height:58px; font-weight:700;}
+    .custom-row:focus-within {border-color:#2b6f73; box-shadow:0 0 0 3px #2b6f7320;}
+    .custom-row input {width:100%; min-width:0; padding:14px 0; border:0; outline:0; font-size:18px; color:#222; background:transparent;}
+    .limites,.seguranca {font-size:13px!important; color:#626c6d; text-align:center; margin:7px 0 12px!important;}
+    .confirmar-doacao {display:block; width:100%; min-height:58px; margin-top:15px; border:0; border-radius:10px; background:#138a3d; color:#fff; font-size:17px; font-weight:800; cursor:pointer;}
+    .confirmar-doacao:hover {background:#0d6a2e;}
+    .confirmar-doacao:focus-visible,.custom-row:focus-within {outline:3px solid #d88b3a; outline-offset:2px;}
+    @media (max-width: 600px) {
+      body { padding: 22px 12px 32px; }
+      .doacao { padding: 22px 14px 20px; border-radius: 14px; }
+      .doacao h2 { font-size: 1.15rem; margin-bottom: 10px; }
+      .doacao .sub { font-size: .95rem; margin-bottom: 20px; }
+      .valores { gap: 16px 10px; }
+      .valor { min-height: 58px; font-size: 1rem; border-radius: 7px; }
+      .badge { font-size: .6rem; padding: 4px 9px; top: -11px; }
+      .hlm-card { padding: 22px 18px; border-radius: 10px; }
+      .helena-cta-card { padding: 24px 18px; }
+      .helena-cta-text { font-size: 16px; }
+      .helena-cta-highlight { font-size: 18px; }
+      .helena-cta-button { font-size: 16px; padding: 18px 14px; }
+    }
+    @media (max-width: 360px) { .valor { font-size: .9rem; min-height: 52px; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .spinner { animation-duration: 1.4s; } }
+
+    .faq-wrap{max-width:800px;margin:20px auto;padding:16px;background:#fff;border-radius:14px}.faq-wrap h2{text-align:center;font-size:22px}.faq-sub{text-align:center;color:#555;margin:8px 0 20px}.faq-wrap details{border:1px solid #dce7de;border-radius:10px;margin:10px 0}.faq-wrap summary{padding:15px;cursor:pointer;font-weight:700}.faq-answer{padding:0 15px 15px;color:#444;line-height:1.6}
+    .header-fixo{max-width:800px;margin:0 auto 10px;padding:12px 18px;border-radius:10px;background:#a9172e;color:white;text-align:center;font-weight:700}.header-fixo small{display:block;font-size:13px;font-weight:500}
+    .hl-btn,.helena-cta-button{background:#138a3d!important}.hl-btn:hover,.helena-cta-button:hover{background:#0d6a2e!important}
+  #dados-doacao{border:0;border-radius:14px;padding:22px;width:min(420px,calc(100% - 32px));box-sizing:border-box;color:#222}#dados-doacao::backdrop{background:#0008}#dados-doacao label{display:block;margin:12px 0 4px;font-weight:600}#dados-doacao input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #bbb;border-radius:8px;font-size:16px}#dados-doacao button{width:100%;margin-top:12px;padding:12px;border-radius:8px;font-size:16px;cursor:pointer}#continuar-doacao{background:#16803d;color:white;border:0}#fechar-dados{background:white;border:1px solid #ccc}#dados-erro{color:#a11;font-size:14px}
+</style>
+  
+</head>
+<body>
+  <div class="header-fixo">A cirurgia do Nicolas é urgente.<small>A família precisa de ajuda para o tratamento.</small></div>
+  <main>
+    <div class="hl-wrap">
+      <header class="hl-topbar"></header>
+      <div class="hl-intro"><h1>Uma cirurgia separa o Nicolas da morte.</h1>
+        <figure class="hl-hero"><img class="hl-photo" src="https://go.cantinhodobem.store/nicolas/images/foto1.webp" width="960" height="960" fetchpriority="high" decoding="async" alt="Nicolas, criança de três anos"><figcaption>Ele tem 3 anos, síndrome da banda amniótica avançada e uma cirurgia urgente para fazer.</figcaption></figure>
+        <a href="#doar" class="hl-btn">AJUDAR O NICOLAS AGORA</a></div>
+      <div class="hl-page">
+        <section><h2>Ele sorri mesmo quando o risco chega perto.</h2><img class="hl-photo" src="https://go.cantinhodobem.store/nicolas/images/foto2.webp" width="960" height="1200" loading="lazy" decoding="async" alt="Foto 2 da campanha do Nicolas"><p>O NICOLAS tem só 3 aninhos. A mãe dele conta que, desde bebê, ele precisou enfrentar consultas, exames, curativos e cirurgias, sempre com a sombra da síndrome da banda amniótica no crânio e na face.</p><p>Enquanto muita gente só enxerga a condição, a mãe dele vê um menino carinhoso, insistente e cheio de vontade de brincar.</p></section>
+        <section><h2>O quadro está avançando rápido.</h2><img class="hl-photo" src="https://go.cantinhodobem.store/nicolas/images/foto3.webp" width="960" height="1200" loading="lazy" decoding="async" alt="Foto 3 da campanha do Nicolas"><p>O NICOLAS vive com a síndrome da banda amniótica. A condição mexeu na formação do crânio e da face e vem aumentando o risco de infecção, falta de ar e líquido no cérebro.</p><p class="hl-highlight">O prazo passado para a família é curto: sem a cirurgia, esse dano pode se tornar irreversível e levar à morte.</p><blockquote>“A gente olha para ele e sabe que cada dia conta. Eu só peço que ele não perca a vida que ainda consegue viver.”<cite>— Mãe do NICOLAS</cite></blockquote></section>
+        <section><h2>A crise fez a mãe achar que ia perder o filho.</h2><img class="hl-photo" src="https://go.cantinhodobem.store/nicolas/images/foto4.webp" width="960" height="1200" loading="lazy" decoding="async" alt="Foto 4 da campanha do Nicolas"><p>Na última crise, a região do crânio inflamou e a febre foi tão forte que o NICOLAS chegou a desmaiar no colo da mãe.</p><p>A família já tentou de tudo: remédios, viagens e o que estava ao alcance, mas o custo da cirurgia ficou muito acima do que eles conseguem pagar.</p></section>
+        <section><h2>O cuidado não para quando a crise passa.</h2><img class="hl-photo" src="https://go.cantinhodobem.store/nicolas/images/foto5.webp" width="960" height="1200" loading="lazy" decoding="async" alt="Foto 5 da campanha do Nicolas"><p>Entre consultas, curativos e longas noites no hospital, a rotina do NICOLAS exige atenção constante. Cada procedimento é um passo pequeno, mas cada passo depende de dinheiro e cuidado.</p><p>A família segue lutando para não deixar a criança sozinha nesse processo.</p></section>
+        <section><h2>Ele ainda tenta viver como criança.</h2><img class="hl-photo" src="https://go.cantinhodobem.store/nicolas/images/foto6.webp" width="960" height="1200" loading="lazy" decoding="async" alt="Foto 6 da campanha do Nicolas"><p>Mesmo com dor e limitações, o NICOLAS ainda brinca, ri, abraça e se encanta com os detalhes do mundo que ainda consegue viver.</p><p>A chance de operar é também a chance de ele continuar crescendo com a curiosidade e a alegria de quem ainda tem a vida inteira pela frente.</p></section>
+        <section><h2>Cada ajuda compra tempo e esperança.</h2><img class="hl-photo" src="https://go.cantinhodobem.store/nicolas/images/foto7.webp" width="960" height="1200" loading="lazy" decoding="async" alt="Foto 7 da campanha do Nicolas"><p>A mãe do NICOLAS faz um pedido: que ele não perca a vida que ainda está vivendo. Ninguém precisa fazer muito; um pouco de cada um já muda tudo.</p><p>A sua contribuição ajuda a aproximar o NICOLAS da cirurgia, de uma infância protegida e da chance de continuar junto de quem mais ama ao seu redor.</p></section>
+      </div>
+      </div>
+    </div>
+
+    <section id="doar" class="doacao" aria-labelledby="titulo-doacao">
+      <h2 id="titulo-doacao">Escolha um valor para ajudar o NICOLAS</h2>
+      <p class="sub">Você escolhe quanto pode contribuir. <strong>Todo valor faz diferença.</strong></p>
+      <p class="mini-prova">💚 Escolha um valor abaixo. Você poderá revisar sua contribuição no checkout.</p>
+      <div class="valores"><button type="button" class="valor" data-valor="20">R$ 20,00</button>
+<button type="button" class="valor" data-valor="25">R$ 25,00</button>
+<button type="button" class="valor" data-valor="30">R$ 30,00</button>
+<button type="button" class="valor ativo" data-valor="50"><span class="badge">Valor sugerido</span>R$ 50,00</button>
+<button type="button" class="valor" data-valor="60">R$ 60,00</button>
+<button type="button" class="valor ativo" data-valor="80"><span class="badge">Valor sugerido</span>R$ 80,00</button>
+<button type="button" class="valor" data-valor="100">R$ 100,00</button>
+<button type="button" class="valor" data-valor="150">R$ 150,00</button>
+<button type="button" class="valor" data-valor="200">R$ 200,00</button>
+<button type="button" class="valor" data-valor="250">R$ 250,00</button>
+<button type="button" class="valor" data-valor="300">R$ 300,00</button>
+<button type="button" class="valor" data-valor="400">R$ 400,00</button>
+<button type="button" class="valor" data-valor="500">R$ 500,00</button>
+<button type="button" class="valor" data-valor="750">R$ 750,00</button>
+<button type="button" class="valor" data-valor="1000">R$ 1.000,00</button></div><p class="erro" id="erro" role="alert"></p>
+      <p class="seguranca">Após escolher o valor, você poderá informar seus dados opcionalmente antes de continuar ao checkout.</p>
+    </section>
+
+<section class="faq-wrap" aria-labelledby="faq-titulo"><h2 id="faq-titulo">Perguntas frequentes</h2><p class="faq-sub">Tire suas dúvidas antes de ajudar.</p>
+<details><summary>Essa história é real? Como posso verificar?</summary><div class="faq-answer"><p>Segundo as informações fornecidas pela família, Nicolas tem 3 anos e síndrome da banda amniótica. Peça à organização os laudos, a indicação cirúrgica e atualizações da campanha antes de contribuir.</p></div></details>
+<details><summary>Para onde vai o dinheiro?</summary><div class="faq-answer"><p>O objetivo informado da arrecadação é ajudar com cirurgia, internação, exames, medicamentos e cuidados relacionados ao tratamento do Nicolas. Consulte os responsáveis para conhecer a prestação de contas e eventuais taxas.</p></div></details>
+<details><summary>Por que não realizar pelo SUS?</summary><div class="faq-answer"><p>A família relata urgência no atendimento. Consulte os responsáveis para obter detalhes sobre as tentativas de atendimento e a indicação médica.</p></div></details>
+<details><summary>Uma doação pequena faz diferença?</summary><div class="faq-answer"><p>Sim. Você pode contribuir com um dos valores disponíveis, de R$ 20 a R$ 1.000, de acordo com suas possibilidades.</p></div></details></section>
+    
+    
+
+    <section class="helena-cta-card">
+      <p class="helena-cta-text">Mesmo com suas limitações, o NICOLAS ainda sorri para o dia.</p>
+      <p class="helena-cta-highlight">Ajude agora para que ele tenha a chance de crescer brincando, abraçando e vivendo sem tanta dor.</p>
+      <a href="#doar" class="helena-cta-button">AJUDAR O NICOLAS AGORA</a>
+    </section>
+  </main>
+
+  <dialog id="dados-doacao" aria-labelledby="dados-titulo">
+    <form id="form-dados">
+      <h2 id="dados-titulo">Sua contribuição</h2>
+      <p>Preencha se desejar. Nenhum dado é obrigatório.</p>
+      <label for="doador-nome">Nome completo (opcional)</label>
+      <input id="doador-nome" autocomplete="name" maxlength="150">
+      <label for="doador-cpf">CPF (opcional)</label>
+      <input id="doador-cpf" inputmode="numeric" maxlength="14" autocomplete="off">
+      <p>Os dados preenchidos serão enviados ao checkout pela URL.</p>
+      <p id="dados-erro" role="alert"></p>
+      <button id="continuar-doacao" type="submit">Continuar para o Pix</button>
+      <button id="fechar-dados" type="button">Voltar</button>
+    </form>
+  </dialog>
+  <div class="indo" id="indo" hidden role="status" aria-live="polite">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Preparando sua doação…</p>
+  </div>
+
+  <script>
+    'use strict';
+    const CHECKOUT = 'https://checkout.cantinhodobem.online/Cx7Fe7gq';
+    const VALORES_PERMITIDOS = new Set([20,25,30,50,60,80,100,150,200,250,300,400,500,750,1000]);
+    const CAMPOS_UTM = ['utm_source','utm_campaign','utm_medium','utm_content','utm_term','xcod','src','sck'];
+    const carregamento = document.getElementById('indo');
+    const erro = document.getElementById('erro');
+    let enviando = false;
+
+    function registrar(evento, detalhes = {}) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({event:evento, ...detalhes});
+    }
+    function lerUtms() {
+      const atuais = new URLSearchParams(location.search);
+      let anteriores = {};
+      try { anteriores = JSON.parse(sessionStorage.getItem('utms') || '{}'); } catch (_) {}
+      const utms = {};
+      for (const campo of CAMPOS_UTM) {
+        const valor = atuais.get(campo) || anteriores[campo];
+        if (typeof valor === 'string' && valor.length <= 500 && valor) utms[campo] = valor;
+      }
+      try { sessionStorage.setItem('utms', JSON.stringify(utms)); } catch (_) {}
+      return utms;
+    }
+    const utms = lerUtms();
+    const destinos = new Map();
+    for (const valor of VALORES_PERMITIDOS) {
+      const url = new URL(CHECKOUT);
+      for (const [campo, conteudo] of Object.entries(utms)) url.searchParams.set(campo, conteudo);
+      url.searchParams.set('amount', String(valor));
+      destinos.set(valor, url.toString());
+    }
+    const modal = document.getElementById('dados-doacao');
+    const nome = document.getElementById('doador-nome');
+    const cpf = document.getElementById('doador-cpf');
+    const continuar = document.getElementById('continuar-doacao');
+    let selecionado = null;
+    cpf.addEventListener('input', () => {
+      cpf.value = cpf.value.replace(/\D/g,'').slice(0,11).replace(/^(\d{3})(\d)/,'$1.$2').replace(/^(\d{3}\.\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');
+    });
+    document.querySelectorAll('.valor').forEach(botao => {
+      botao.addEventListener('click', () => {
+        if (enviando || modal.open) return;
+        const valor = Number(botao.dataset.valor);
+        if (!VALORES_PERMITIDOS.has(valor)) return;
+        selecionado = valor;
+        document.getElementById('dados-titulo').textContent = 'Sua contribuição: ' + valor.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+        document.getElementById('dados-erro').textContent = '';
+        modal.showModal();
+      });
+    });
+    document.getElementById('fechar-dados').addEventListener('click', () => modal.close());
+    document.getElementById('form-dados').addEventListener('submit', event => {
+      event.preventDefault();
+      if (enviando || !VALORES_PERMITIDOS.has(selecionado)) return;
+      const valor = selecionado;
+      const documento = cpf.value.replace(/\D/g,'');
+      if (documento && documento.length !== 11) {
+        document.getElementById('dados-erro').textContent = 'Informe os 11 dígitos do CPF ou deixe o campo vazio.';
+        return;
+      }
+      const url = new URL(destinos.get(valor));
+      if (nome.value.trim()) url.searchParams.set('name',nome.value.trim());
+      if (documento) url.searchParams.set('cpf',documento);
+      enviando = true;
+      continuar.disabled = true;
+      document.querySelectorAll('.valor').forEach(b => { b.disabled = true; });
+      modal.close();
+      carregamento.hidden = false;
+      try {
+        registrar('donation_amount_selected',{value:valor,currency:'BRL'});
+        registrar('begin_checkout',{value:valor,currency:'BRL'});
+      } catch (_) {}
+      window.location.assign(url.toString());
+    });
+    registrar('donation_page_view');
+    window.addEventListener('pageshow', (event) => {
+      if (!event.persisted) return;
+      enviando = false;
+      continuar.disabled = false;
+      carregamento.hidden = true;
+      document.querySelectorAll('.valor').forEach(botao => { botao.disabled = false; });
+    });
+  </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"013613b0ebe04839a1d866ab838de8b4","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
+
