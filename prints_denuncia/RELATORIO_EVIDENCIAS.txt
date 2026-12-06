@@ -1,0 +1,132 @@
+============================================================
+   RELATÓRIO DE EVIDÊNCIAS - FRAUDE COM CLOAKING
+   Data: 04/12/2026
+============================================================
+
+1. RESUMO DA FRAUDE
+------------------------------------------------------------
+Criminosos estão utilizando casos reais de crianças doentes
+da ONG Cantinho da Bondade para criar sites falsos de doação.
+Usam técnica de "cloaking" para esconder os sites fraudulentos
+dos robôs de revisão do Facebook, mostrando um site limpo
+(vakinha.org.br) para os bots e o site falso para vítimas reais.
+
+2. DOMÍNIOS FRAUDULENTOS IDENTIFICADOS
+------------------------------------------------------------
+   a) go.pratikahcheckout.online
+      - Função: Servidor de cloaking (redireciona vítimas)
+      - URLs de cloaking encontradas:
+        * /cloak/6D5CqMpn
+        * /cloak/tAZDFkQJ
+        * /cloak/mv7VS7KG
+      - Registrador: NameCheap
+      - Cloudflare ativo
+
+   b) go.cantinhodobem.site
+      - Função: Servidor de cloaking alternativo
+      - Registrador: NameCheap
+      - Cloudflare ativo
+
+   c) go.cantinhodobem.store
+      - Função: Hospeda imagens das campanhas falsas
+      - Exemplo: /nicolas/images/foto1.webp a foto7.webp
+      - Registrador: NameCheap
+      - Data de registro: mesmo segundo que cantinhodobem.online
+      - Cloudflare ativo
+
+   d) checkout.cantinhodobem.online
+      - Função: Página de checkout/pagamento PIX
+      - URL de checkout: /Cx7Fe7gq
+      - Registrador: NameCheap
+      - Data de registro: mesmo segundo que cantinhodobem.store
+      - Cloudflare ativo
+
+3. DADOS DO RECEBEDOR DOS PAGAMENTOS
+------------------------------------------------------------
+   Nome: LIZANDRA TAINACAN DE JESUS
+   CNPJ/CPF: 70.135.316 (parcial, extraído do QR Code PIX)
+   Instituição financeira: Mercado Pago
+   Cidade: São Paulo
+   Método: PIX (QR Code gerado dinamicamente)
+
+   Código PIX EMV decodificado:
+   "592570.135.316 LIZANDRA TAINA6009SAO PAULO"
+
+4. PÁGINA DO FACEBOOK USADA NOS ANÚNCIOS
+------------------------------------------------------------
+   Nome: Cantinho da Bondade
+   Username: @cantinhodabondade
+   Page ID: 1188876404316828
+   Número de administradores: 7 (todos do Brasil)
+
+   Anúncio investigado (Facebook Ads Library):
+   ID: 1738908797196989
+
+5. COMO O CLOAKING FUNCIONA
+------------------------------------------------------------
+   1. Criminoso cria anúncio no Facebook com link para
+      go.pratikahcheckout.online/cloak/<id>
+
+   2. Quando o BOT do Facebook acessa o link para revisar:
+      → É redirecionado para vakinha.org.br (site legítimo)
+      → O anúncio é aprovado
+
+   3. Quando uma VÍTIMA REAL clica no anúncio:
+      → O cloaker detecta que é um usuário real (via User-Agent
+        mobile + Referer do Facebook)
+      → Redireciona para a página falsa de doação
+      → A página coleta CPF e nome da vítima
+      → Redireciona para checkout.cantinhodobem.online
+      → Gera QR Code PIX para pagamento
+
+   Headers necessários para bypass do cloaker:
+   - User-Agent: Mobile Android Chrome
+   - Referer: https://l.facebook.com/
+
+6. DETALHES TÉCNICOS DA PÁGINA FALSA
+------------------------------------------------------------
+   - Token Cloudflare Analytics: 013613b0ebe04839a1d866ab838de8b4
+   - Valores de doação: R$20, R$25, R$30, R$50, R$60, R$80,
+     R$100, R$150, R$200, R$250, R$300, R$400, R$500, R$750,
+     R$1000
+   - Coleta CPF e nome completo via formulário
+   - Rastreamento UTM: utm_source, utm_campaign, utm_medium,
+     utm_content, utm_term, xcod, src, sck
+   - Imagens reais de crianças doentes roubadas da ONG
+
+7. INFRAESTRUTURA
+------------------------------------------------------------
+   - Todos os 4 domínios estão atrás do Cloudflare
+   - Todos registrados no NameCheap
+   - cantinhodobem.online e cantinhodobem.store registrados
+     no mesmo segundo (indica mesmo operador)
+   - Processamento de pagamento via Mercado Pago
+
+8. ARQUIVOS DE EVIDÊNCIA ANEXOS
+------------------------------------------------------------
+   a) pagina_falsa_nicolas.html
+      → HTML completo da página falsa como a vítima vê
+
+   b) checkout_pix.html
+      → HTML da página de checkout/pagamento
+
+   c) foto1_nicolas.webp a foto7_nicolas.webp
+      → 7 imagens usadas na campanha falsa (roubadas da ONG)
+
+   d) Este relatório (RELATORIO_EVIDENCIAS.txt)
+
+9. RECOMENDAÇÕES PARA DENÚNCIA
+------------------------------------------------------------
+   - Registrar B.O. na Delegacia de Crimes Cibernéticos
+   - Denunciar ao Facebook/Meta (facebook.com/help/reportlinks)
+   - Notificar o Mercado Pago sobre a conta de LIZANDRA
+     TAINACAN DE JESUS que recebe os pagamentos fraudulentos
+   - Notificar a NameCheap (registradora dos domínios)
+   - Notificar a Cloudflare (abuse@cloudflare.com)
+   - Denunciar ao CERT.br (cert@cert.br)
+   - Denunciar ao Procon
+   - Registrar denúncia no SaferNet (denuncie.org.br)
+
+============================================================
+   FIM DO RELATÓRIO
+============================================================
